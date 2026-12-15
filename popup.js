@@ -37,7 +37,7 @@ const PERMISSIONS = {
   prime: ['https://gaming.amazon.com/*', 'https://luna.amazon.com/*', 'https://www.amazon.com/*'],
   microsoft: ['https://redeem.microsoft.com/*', 'https://account.microsoft.com/*', 'https://www.microsoft.com/*', 'https://www.xbox.com/*', 'https://rewards.microsoft.com/*', 'https://login.live.com/*', 'https://account.live.com/*', 'https://login.microsoftonline.com/*', 'https://account.xbox.com/*', 'https://www.gamerpower.com/*'],
   fanatical: ['https://fanatical.com/*', 'https://*.fanatical.com/*', 'https://www.gamerpower.com/*'],
-  humble: ['https://www.humblebundle.com/*', 'https://*.humblebundle.com/*', 'https://www.gamerpower.com/*'],
+  humble: ['https://humblebundle.com/*', 'https://www.humblebundle.com/*', 'https://auth.humblebundle.com/*', 'https://*.humblebundle.com/*', 'https://www.gamerpower.com/*'],
   ubisoft: ['https://www.ubisoft.com/*', 'https://*.ubisoft.com/*', 'https://www.gamerpower.com/*'],
   alienware: ['https://www.alienwarearena.com/*', 'https://*.alienwarearena.com/*', 'https://www.gamerpower.com/*'],
   giveaways: ['https://www.gamerpower.com/*'],

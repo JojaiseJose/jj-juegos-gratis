@@ -364,7 +364,9 @@ const JJ = (() => {
     // (atribución en README/popup) clasificado por tienda; cada tienda
     // pide además su dominio para sesión/reclamo. Solo al activarla.
     fanatical: ['https://fanatical.com/*', 'https://*.fanatical.com/*', 'https://www.gamerpower.com/*'],
-    humble: ['https://www.humblebundle.com/*', 'https://*.humblebundle.com/*', 'https://www.gamerpower.com/*'],
+    humble: ['https://humblebundle.com/*', 'https://www.humblebundle.com/*',
+             'https://auth.humblebundle.com/*', 'https://*.humblebundle.com/*',
+             'https://www.gamerpower.com/*'],
     ubisoft: ['https://www.ubisoft.com/*', 'https://*.ubisoft.com/*', 'https://www.gamerpower.com/*'],
     alienware: ['https://www.alienwarearena.com/*', 'https://*.alienwarearena.com/*', 'https://www.gamerpower.com/*'],
     giveaways: ['https://www.gamerpower.com/*'],
@@ -781,7 +783,7 @@ const JJ = (() => {
     microsoft: /login\.live\.com|account\.live\.com|login\.microsoftonline\.com/i,
     legacy: /legacygames\.com\/(login|account)/i,
     fanatical: /fanatical\.com\/.*login/i,
-    humble: /humblebundle\.com\/login/i,
+    humble: /humblebundle\.com\/login|auth\.humblebundle\.com\/(login|self-service\/login)/i,
     ubisoft: /ubisoft\.com\/.*login|connect\.ubisoft\.com\/login/i,
     alienware: /alienwarearena\.com\/login/i,
     giveaways: /gamerpower\.com\/login/i,
@@ -1424,10 +1426,49 @@ const JJ = (() => {
     (await cookieLoggedIn('fanatical', 'fanatical.com', /^(fanatical|auth|session|token)/i)) ||
     probeLoggedIn('fanatical', 'https://www.fanatical.com/en/account',
       /account overview|order history|my account|sign out|log out/i);
-  const humbleLoggedIn = async () =>
-    (await cookieLoggedIn('humble', 'humblebundle.com', /^_simpleauth_sess$/i)) &&
-    probeLoggedIn('humble', 'https://www.humblebundle.com/home/library',
-      /sign out|log out|my library|humble choice/i);
+  // Humble migró su login (rediseño de nov-2026) a auth.humblebundle.com
+  // (Ory/Kratos): la sesión ya no es solo la cookie clásica
+  // _simpleauth_sess, sino ory_session_<proyecto> en .humblebundle.com.
+  // Antes se exigían la cookie clásica Y una sonda de biblioteca con
+  // marcadores («my library», «humble choice»…) que el HTML nuevo no
+  // trae en el shell, así que con sesión iniciada salía 🔴. Ahora:
+  // existencia de cookie de sesión (clásica u Ory; solo el nombre, el
+  // valor nunca se guarda ni se envía) verificada con una sonda de
+  // estado que solo mira código HTTP/URL final, sin leer ni guardar
+  // datos de la cuenta. csrf_token_* existe sin sesión: no cuenta.
+  async function humbleProbe() { // true | false | null (no concluyente)
+    // whoami de Ory: 200 con sesión, 401 sin ella (safeFetch convierte
+    // el 401 en sessionError). El cuerpo no se lee.
+    try {
+      const r = await safeFetch('humble', 'https://auth.humblebundle.com/sessions/whoami',
+        { credentials: 'include', redirect: 'manual' });
+      if (r.ok) { try { if (r.body) await r.body.cancel(); } catch (_) {} return true; }
+    } catch (e) { if (e && e.sessionExpired) return false; }
+    // Respaldo: la biblioteca; sin sesión redirige a /login o a auth.
+    try {
+      let r = await safeFetch('humble', 'https://www.humblebundle.com/home/library',
+        { credentials: 'include', redirect: 'manual' });
+      if (r.type === 'opaqueredirect' || r.status === 0 ||
+          (r.status >= 300 && r.status < 400)) {
+        r = await safeFetch('humble', 'https://www.humblebundle.com/home/library',
+          { credentials: 'include' });
+      }
+      if (!r.ok) return null;
+      if (/\/login|auth\.humblebundle\.com/i.test(r.url || '')) return false;
+      const html = (await r.text()).slice(0, 200000);
+      if (/log ?out|sign ?out|cerrar sesión|"logged_?in"\s*:\s*true|isLoggedIn/i.test(html)) return true;
+      return null; // shell SPA sin marcadores: no concluyente, manda la cookie
+    } catch (e) { if (e && e.sessionExpired) return false; return null; }
+  }
+  const humbleLoggedIn = async () => {
+    if (!(await hasPermission('humble'))) return false;
+    const cookie = await cookieLoggedIn('humble',
+      ['humblebundle.com', 'www.humblebundle.com', 'auth.humblebundle.com'],
+      /^(_simpleauth_sess|ory_session_.+|ory_kratos_session)$/i);
+    const probe = await humbleProbe();
+    if (probe !== null) return probe;
+    return cookie;
+  };
   const ubisoftLoggedIn = async () =>
     (await cookieLoggedIn('ubisoft', ['ubisoft.com', 'account.ubisoft.com', 'connect.ubisoft.com'],
       /^(secure_session|ubi.*|auth.*|session.*)$/i)) ||
