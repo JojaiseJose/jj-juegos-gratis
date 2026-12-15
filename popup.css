@@ -77,16 +77,27 @@ select{background:#241a45;color:#fff;border:1px solid #453372;border-radius:6px;
 #searchNowGames:hover{background:#0891b2}
 .showOwned{font-size:12px;color:#c4b5fd;white-space:nowrap}
 #searchStatus{margin:6px 14px 0}
-#games{list-style:none;margin:4px 0;padding:0 12px;max-height:400px;overflow:auto}
-#games li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #241a45}
-#games img,#games .cover-ph{width:92px;height:52px;flex:0 0 92px;object-fit:cover;border-radius:6px;background:#241a45}
-#games .cover-ph{display:flex;align-items:center;justify-content:center;font-size:24px;background:linear-gradient(135deg,#7c3aed,#241a45)}
-#games .t{flex:1;min-width:0;font-size:13px}
-#games .s{font-size:10.5px;color:#a78bfa;text-transform:uppercase}
-#games .d{font-size:11px;color:#a78bfa;line-height:1.35}
-#games .x{font-size:11px;color:#8b7fb8}
-#games .actions{display:flex;flex-direction:column;gap:6px}
-#games button{background:#2e1065;color:#e9d5ff;border:1px solid #7c3aed;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12px;white-space:nowrap}
-#games .ownBtn{background:transparent;color:#a78bfa;border:1px solid #453372;font-size:11px;padding:5px 8px}
+#games{list-style:none;margin:4px 0;padding:0 12px;max-height:440px;overflow:auto}
+#games li.card{display:flex;flex-direction:column;gap:6px;padding:10px;margin:8px 0;background:#1a1430;border:1px solid #2a2145;border-radius:12px}
+.cardHead{display:flex;gap:10px;align-items:center;min-width:0}
+#games img,#games .cover-ph{width:92px;height:52px;flex:0 0 92px;object-fit:cover;border-radius:8px;background:#241a45}
+#games .cover-ph{display:flex;align-items:center;justify-content:center;font-size:26px;background:linear-gradient(135deg,#7c3aed,#241a45)}
+#games .cover-discord{background:linear-gradient(135deg,#5865f2,#1e1f4d)}
+#games .cover-apps{background:linear-gradient(135deg,#0e7490,#12303d)}
+#games .cover-alienware{background:linear-gradient(135deg,#166534,#0b2417)}
+#games .t{flex:1;min-width:0}
+#games .s{font-size:10.5px;color:#a78bfa;text-transform:uppercase;letter-spacing:.4px}
+#games .n{font-size:13.5px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cardBody{min-width:0}
+#games .d{font-size:12px;color:#d6ccf5;line-height:1.45;overflow-wrap:anywhere}
+#games .x{font-size:11px;color:#8b7fb8;line-height:1.45;margin-top:3px;overflow-wrap:anywhere}
+.cardBody.clamped .d{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cardBody.clamped .x{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#games .moreBtn{align-self:flex-start;background:none;border:0;color:#a78bfa;font-size:11.5px;font-weight:700;cursor:pointer;padding:0}
+#games .actions{display:flex;gap:8px;margin-top:2px}
+#games button{background:#2e1065;color:#e9d5ff;border:1px solid #7c3aed;border-radius:8px;padding:7px 12px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+#games .claimBtn{flex:1;font-weight:700;background:#7c3aed;color:#fff}
+#games .claimBtn:hover{background:#8b4df0}
+#games .ownBtn{background:transparent;color:#a78bfa;border:1px solid #453372;font-size:11.5px}
 .empty{font-size:13px;color:#a78bfa;padding:10px 0}
 footer{padding:8px 14px 12px;font-size:11px;color:#8b7fb8;line-height:1.5}

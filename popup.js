@@ -49,6 +49,8 @@ const PERMISSIONS = {
   // OAuth Epic (verificar biblioteca): se pide solo con el clic de Conectar.
   epicOAuth: ['https://*.ol.epicgames.com/*', 'https://library-service.live.use1a.on.epicgames.com/*']
 };
+// Icono de la fuente cuando la promo no trae portada (o no carga).
+const STORE_ICON = { epic: '🎮', steam: '🎮', gog: '🎮', indiegala: '🎁', prime: '👑', fanatical: '🔥', humble: '📦', ubisoft: '🌀', microsoft: '🎮', alienware: '👽', giveaways: '🎁', discord: '💎', apps: '📱', ggdeals: '🏷️', fgf: '🆓' };
 const DEST_LABEL = { epic: 'Epic', steam: 'Steam', gog: 'GOG', microsoft: 'Microsoft', legacy: 'Legacy', amazon: 'Amazon Games', prime: 'Prime', discord: 'Discord', ubisoft: 'Ubisoft' };
 const DEST_KEYS = ['epic','steam','gog','microsoft','legacy','amazon','discord','ubisoft'];
 let currentTab = 'all';
@@ -279,21 +281,29 @@ function renderGames() {
     img.referrerPolicy = 'no-referrer'; // algunos CDN bloquean hotlink con referer
     // Sin portada o si falla la carga: placeholder propio JJSoftware,
     // nunca el icono de imagen rota.
+    let cover = img;
     const placeholder = () => {
       const ph = document.createElement('div');
-      ph.className = 'cover-ph';
-      ph.textContent = '🎁';
-      ph.title = 'JJ Juegos Gratis';
-      img.replaceWith(ph);
+      ph.className = 'cover-ph cover-' + (g.store || 'juego');
+      ph.textContent = STORE_ICON[g.store] || '🎁';
+      ph.title = STORE_LABEL[g.store] || 'JJ Juegos Gratis';
+      cover.replaceWith(ph);
+      cover = ph;
     };
     img.onerror = placeholder;
-    if (g.image) img.src = g.image; else placeholder();
+    // Imagen que "carga" pero viene vacía (1x1/rota sin error): placeholder.
+    img.onload = () => { if (!img.naturalWidth || img.naturalWidth < 8) placeholder(); };
+    if (g.image && /^https?:\/\//i.test(g.image)) img.src = g.image; else placeholder();
+    const head = document.createElement('div'); head.className = 'cardHead';
     const div = document.createElement('div'); div.className = 't';
-    div.innerHTML = '<div class="s"></div><div class="n"></div><div class="d"></div><div class="x"></div>';
+    div.innerHTML = '<div class="s"></div><div class="n"></div>';
     div.querySelector('.s').textContent = STORE_LABEL[g.store] || g.store;
     div.querySelector('.n').textContent = g.title;
-    div.querySelector('.d').textContent = g.description || '';
-    div.querySelector('.x').textContent = [
+    head.append(cover, div);
+    const body = document.createElement('div'); body.className = 'cardBody';
+    body.innerHTML = '<div class="d"></div><div class="x"></div>';
+    body.querySelector('.d').textContent = g.description || '';
+    body.querySelector('.x').textContent = [
       owned ? '✅ En la biblioteca' : '',
       fmtEnds(g.ends),
       g.rating != null ? '👍 ' + g.rating + '% reseñas positivas' : '',
@@ -302,6 +312,20 @@ function renderGames() {
       (!owned && g.requires) ? g.requires : '',
       (cache.claimResults && cache.claimResults[g.id]) ? cache.claimResults[g.id] : ''
     ].filter(Boolean).join(' · ');
+    if (!body.querySelector('.d').textContent) body.querySelector('.d').remove();
+    if (!body.querySelector('.x').textContent) body.querySelector('.x').remove();
+    const bodyText = body.textContent.length;
+    let moreBtn = null;
+    if (bodyText > 220) {
+      body.classList.add('clamped');
+      moreBtn = document.createElement('button');
+      moreBtn.className = 'moreBtn';
+      moreBtn.textContent = 'Ver más ▾';
+      moreBtn.onclick = () => {
+        const open = body.classList.toggle('clamped') === false;
+        moreBtn.textContent = open ? 'Ver menos ▴' : 'Ver más ▾';
+      };
+    }
     const btn = document.createElement('button');
     btn.textContent = g.suspicious ? '⚠️ Enlace no oficial' : owned ? 'Abrir' : g.manualOnly ? 'Abrir página oficial' : 'Reclamar';
     btn.onclick = async () => {
@@ -353,8 +377,12 @@ function renderGames() {
     };
     const actions = document.createElement('div');
     actions.className = 'actions';
+    btn.className = 'claimBtn';
     actions.append(btn, ownBtn);
-    li.append(img, div, actions);
+    li.append(head);
+    if (body.childElementCount) li.append(body);
+    if (moreBtn) li.append(moreBtn);
+    li.append(actions);
     ul.appendChild(li);
   }
 }
