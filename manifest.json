@@ -80,7 +80,9 @@
     "https://account.xbox.com/*",
     "https://accounts.spotify.com/*",
     "https://accounts.google.com/*",
-    "https://account.proton.me/*"
+    "https://account.proton.me/*",
+    "https://login.microsoftonline.com/*",
+    "https://account.live.com/*"
   ],
   "permissions": [
     "storage",
@@ -90,7 +92,7 @@
     "tabs",
     "scripting"
   ],
-  "version": "1.4.5",
+  "version": "1.4.6",
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'self'"
   }

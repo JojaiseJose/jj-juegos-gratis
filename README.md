@@ -4,7 +4,7 @@ Extensión de Chrome (Manifest V3) que detecta **juegos gratis por tiempo limita
 
 **Nunca pide ni guarda contraseñas.** Hecha por **JJSoftware**. Implementación original.
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.4.5-purple) ![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.4.6-purple) ![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)
 
 ## Fuentes
 
@@ -33,7 +33,7 @@ Datos de giveaways de [GamerPower](https://www.gamerpower.com/) (API pública gr
 
 ## Instalación (modo desarrollador)
 
-1. Descarga `JJ-Juegos-Gratis-v1.4.5.zip` desde [Releases](../../releases) (o el zip en la carpeta `releases/` de este repo) y descomprímelo en una carpeta que no vayas a borrar.
+1. Descarga `JJ-Juegos-Gratis-v1.4.6.zip` desde [Releases](../../releases) (o el zip en la carpeta `releases/` de este repo) y descomprímelo en una carpeta que no vayas a borrar.
 2. Abre Chrome y entra a `chrome://extensions`.
 3. Activa **Modo de desarrollador** (arriba a la derecha).
 4. Pulsa **Cargar sin empaquetar** y selecciona la carpeta descomprimida.
@@ -64,8 +64,15 @@ Qué guarda en tu navegador: ajustes, juegos reclamados/descartados, códigos qu
 
 ## Capturas
 
-<!-- TODO: agregar capturas en docs/capturas/ (popup Ajustes, Juegos gratis, Seguridad) -->
-_Pendientes: ver `docs/capturas/`._
+Popup de la v1.4.5 con datos de ejemplo (sin datos personales):
+
+| Juegos gratis | Ajustes y sesiones | Seguridad y permisos |
+|---|---|---|
+| ![Pestaña Juegos gratis](docs/capturas/juegos-gratis.png) | ![Pestaña Ajustes con fuentes y sesiones](docs/capturas/ajustes.png) | ![Sección Seguridad y permisos](docs/capturas/seguridad.png) |
+
+- **Juegos gratis:** tarjetas con portada, tienda, vencimiento y botones Reclamar / «Ya lo tengo»; lo ya poseído sale marcado «✅ En la biblioteca».
+- **Ajustes:** las 15 fuentes con su estado de sesión (🟢 iniciada · 🔴 falta, con «Iniciar sesión» · ⚪ sin cuenta/permiso) y secciones plegables.
+- **Seguridad y permisos:** permisos revocables por fuente y registro local de dominios contactados.
 
 ## Limitaciones honestas
 
@@ -83,6 +90,10 @@ Proyecto independiente de **JJSoftware**, **sin afiliación** con Epic Games, Va
 
 [MIT](LICENSE) © 2026 JJSoftware.
 
+
+## Novedades v1.4.6
+
+- Corregido el error CORS de Microsoft (`login.microsoftonline.com`): ese dominio y `account.live.com` entran en el permiso opcional de Microsoft/Xbox, la sonda de sesión ya no sigue redirects a login generando errores en la página de Errores, y ningún fetch sale a un dominio fuera de los patrones de su tienda. Si ya tenías concedido Microsoft, el popup te pedirá concederlo otra vez (permiso nuevo). 15 fuentes.
 
 ## Novedades v1.4.5
 

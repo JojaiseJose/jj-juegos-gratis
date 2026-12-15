@@ -350,9 +350,13 @@ const JJ = (() => {
     indiegala: ['https://indiegala.com/*', 'https://*.indiegala.com/*'],
     prime: ['https://gaming.amazon.com/*', 'https://luna.amazon.com/*',
             'https://www.amazon.com/*'],
+    // login.microsoftonline.com/account.live.com: account.microsoft.com
+    // redirige ahí sin sesión; sin ese host permission Chrome bloquea el
+    // fetch por CORS y lo registra en Errores (v1.4.6).
     microsoft: ['https://redeem.microsoft.com/*', 'https://account.microsoft.com/*',
                 'https://www.microsoft.com/*', 'https://www.xbox.com/*', 'https://rewards.microsoft.com/*',
-                'https://login.live.com/*', 'https://account.xbox.com/*',
+                'https://login.live.com/*', 'https://account.live.com/*',
+                'https://login.microsoftonline.com/*', 'https://account.xbox.com/*',
                 'https://www.gamerpower.com/*'],
     legacy: ['https://www.legacygames.com/*', 'https://legacygames.com/*'],
     // Fuentes v1.4.0: el listado sale del feed público de GamerPower
@@ -397,7 +401,7 @@ const JJ = (() => {
   const SAFE_DOMAINS = ['epicgames.com', 'steampowered.com', 'steamstatic.com',
     'gog.com', 'indiegala.com', 'indiegalacdn.com', 'amazon.com',
     'fanatical.com', 'humblebundle.com', 'ubisoft.com',
-    'microsoft.com', 'xbox.com', 'live.com', 'alienwarearena.com',
+    'microsoft.com', 'microsoftonline.com', 'xbox.com', 'live.com', 'alienwarearena.com',
     'gamerpower.com', 'discord.com', 'gg.deals', 'bsky.app',
     'spotify.com', 'youtube.com', 'google.com', 'crunchyroll.com',
     'proton.me', 'protonvpn.com', 'netflix.com', 'legacygames.com',
@@ -773,7 +777,7 @@ const JJ = (() => {
     gog: /login\.gog\.com|auth\.gog\.com/i,
     indiegala: /indiegala\.com\/(login|sign-in)/i,
     prime: /amazon\.com\/ap\/signin/i,
-    microsoft: /login\.live\.com|login\.microsoftonline\.com/i,
+    microsoft: /login\.live\.com|account\.live\.com|login\.microsoftonline\.com/i,
     legacy: /legacygames\.com\/(login|account)/i,
     fanatical: /fanatical\.com\/.*login/i,
     humble: /humblebundle\.com\/login/i,
@@ -796,10 +800,33 @@ const JJ = (() => {
     e.noPermission = true; e.store = store;
     return e;
   }
+  // Patrones de host incluidos desde la instalación (Epic/Steam).
+  const HOST_PATTERNS = {
+    epic: ['https://store-site-backend-static-ipv4.ak.epicgames.com/*',
+           'https://store.epicgames.com/*', 'https://www.epicgames.com/*',
+           'https://accounts.epicgames.com/*', 'https://epicgames.com/*',
+           'https://api.epicgames.dev/*'],
+    steam: ['https://store.steampowered.com/*', 'https://login.steampowered.com/*',
+            'https://steamcommunity.com/*']
+  };
+  function hostAllowed(store, url) {
+    let h;
+    try { const u = new URL(String(url)); if (u.protocol !== 'https:') return false; h = u.hostname.toLowerCase(); }
+    catch (_) { return false; }
+    const patterns = PERMISSIONS[store] || HOST_PATTERNS[store] || [];
+    return patterns.some(pat => {
+      const host = pat.replace(/^https:\/\//, '').replace(/\/\*$/, '').toLowerCase();
+      return host.startsWith('*.') ? h.endsWith(host.slice(1)) : h === host;
+    });
+  }
   async function safeFetch(store, url, opts) {
     // Sin permiso concedido NO se intenta el fetch: Chrome lo bloquearía
     // por CORS y ensuciaría la página de Errores de la extensión.
     if (!(await hasPermission(store))) throw noPermissionError(store);
+    // Tampoco se intenta si el destino no está en los patrones de la
+    // tienda (p. ej. un enlace extraído de una página que apunta a otro
+    // dominio): se trata como sin permiso, en silencio, sin error CORS.
+    if (!hostAllowed(store, url)) throw noPermissionError(store);
     logActivity(url);
     const r = await fetch(url, opts); // los rechazos los captura el llamador
     if (r && r.url && LOGIN_RE[store] && LOGIN_RE[store].test(r.url)) throw sessionError(store);
@@ -1370,11 +1397,27 @@ const JJ = (() => {
   async function probeLoggedIn(storeKey, url, inRe) {
     if (!(await hasPermission(storeKey))) return false;
     try {
-      const r = await safeFetch(storeKey, url, { credentials: 'include' });
+      // Primero sin seguir redirects: si la tienda manda a su login en
+      // otro dominio (p. ej. account.microsoft.com ->
+      // login.microsoftonline.com), seguirlo sin host permission de ese
+      // dominio genera el error CORS en la página de Errores. Con
+      // redirect:'manual' Chrome devuelve una respuesta opaca y no se
+      // registra ningún error.
+      let r = await safeFetch(storeKey, url, { credentials: 'include', redirect: 'manual' });
+      if (r.type === 'opaqueredirect' || r.status === 0 ||
+          (r.status >= 300 && r.status < 400)) {
+        // Hubo redirect: puede ser a login (sin sesión) o a la cuenta ya
+        // iniciada. Solo se sigue si el conjunto de permisos de la tienda
+        // ya incluye sus dominios de login (hasPermission exige TODOS los
+        // orígenes, así que un permiso viejo sin el dominio nuevo cae
+        // antes en «sin permiso» y nunca llega aquí). El redirect a login
+        // lo convierte safeFetch en sessionError y se trata en silencio.
+        r = await safeFetch(storeKey, url, { credentials: 'include' });
+      }
       if (!r.ok) return false;
       const html = (await r.text()).slice(0, 200000);
       return inRe.test(html);
-    } catch (_) { return false; } // redirect a login = sin sesión
+    } catch (_) { return false; } // redirect a login = sin sesión, sin ruido
   }
   const fanaticalLoggedIn = async () =>
     (await cookieLoggedIn('fanatical', 'fanatical.com', /^(fanatical|auth|session|token)/i)) ||
@@ -1731,6 +1774,7 @@ const JJ = (() => {
     if (!/(^|\.)epicgames\.com$/i.test(new URL(url).hostname)) {
       throw new Error('Destino no Epic bloqueado por seguridad');
     }
+    if (!(await hasPermission('epicOAuth'))) throw noPermissionError('epicOAuth');
     logActivity(url);
     const r = await fetch(url, { headers: { 'Authorization': 'bearer ' + auth.accessToken } });
     if (r.status === 401) { const e = new Error('Epic 401'); e.epic401 = true; throw e; }

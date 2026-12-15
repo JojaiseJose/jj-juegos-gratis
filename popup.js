@@ -35,7 +35,7 @@ const PERMISSIONS = {
   gog: ['https://gog.com/*', 'https://*.gog.com/*'],
   indiegala: ['https://indiegala.com/*', 'https://*.indiegala.com/*'],
   prime: ['https://gaming.amazon.com/*', 'https://luna.amazon.com/*', 'https://www.amazon.com/*'],
-  microsoft: ['https://redeem.microsoft.com/*', 'https://account.microsoft.com/*', 'https://www.microsoft.com/*', 'https://www.xbox.com/*', 'https://rewards.microsoft.com/*', 'https://login.live.com/*', 'https://account.xbox.com/*', 'https://www.gamerpower.com/*'],
+  microsoft: ['https://redeem.microsoft.com/*', 'https://account.microsoft.com/*', 'https://www.microsoft.com/*', 'https://www.xbox.com/*', 'https://rewards.microsoft.com/*', 'https://login.live.com/*', 'https://account.live.com/*', 'https://login.microsoftonline.com/*', 'https://account.xbox.com/*', 'https://www.gamerpower.com/*'],
   fanatical: ['https://fanatical.com/*', 'https://*.fanatical.com/*', 'https://www.gamerpower.com/*'],
   humble: ['https://www.humblebundle.com/*', 'https://*.humblebundle.com/*', 'https://www.gamerpower.com/*'],
   ubisoft: ['https://www.ubisoft.com/*', 'https://*.ubisoft.com/*', 'https://www.gamerpower.com/*'],
