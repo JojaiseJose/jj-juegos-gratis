@@ -1,8 +1,8 @@
 // JJ Juegos Gratis - popup (JJSoftware, diseño propio)
 const $ = id => document.getElementById(id);
-const STORE_KEYS = ['epic','steam','gog','indiegala','prime','fanatical','humble','itch','ubisoft','microsoft','alienware','giveaways','discord','apps','ggdeals','fgf'];
+const STORE_KEYS = ['epic','steam','gog','indiegala','prime','fanatical','humble','ubisoft','microsoft','alienware','giveaways','discord','apps','ggdeals','fgf'];
 const NO_ACCOUNT_SOURCES = ['giveaways','ggdeals','fgf','apps']; // ⚪ sin cuenta única
-const STORE_LABEL = { epic: 'Epic Games', steam: 'Steam', gog: 'GOG', indiegala: 'IndieGala', prime: 'Prime Gaming', fanatical: 'Fanatical', humble: 'Humble Bundle', itch: 'itch.io', ubisoft: 'Ubisoft Connect', microsoft: 'Microsoft / Xbox', alienware: 'Alienware Arena', giveaways: 'Más giveaways', discord: 'Discord Nitro', apps: 'Apps y códigos', ggdeals: 'GG.deals freebies', fgf: 'FreeGameFindings' };
+const STORE_LABEL = { epic: 'Epic Games', steam: 'Steam', gog: 'GOG', indiegala: 'IndieGala', prime: 'Prime Gaming', fanatical: 'Fanatical', humble: 'Humble Bundle', ubisoft: 'Ubisoft Connect', microsoft: 'Microsoft / Xbox', alienware: 'Alienware Arena', giveaways: 'Más giveaways', discord: 'Discord Nitro', apps: 'Apps y códigos', ggdeals: 'GG.deals freebies', fgf: 'FreeGameFindings' };
 const LOGIN_URL = {
   epic: 'https://www.epicgames.com/id/login?lang=es-ES&redirectUrl=https%3A%2F%2Fstore.epicgames.com%2F',
   steam: 'https://store.steampowered.com/login/',
@@ -11,7 +11,6 @@ const LOGIN_URL = {
   prime: 'https://gaming.amazon.com/home',
   fanatical: 'https://www.fanatical.com/en/account/login',
   humble: 'https://www.humblebundle.com/login?goto=%2Fhome%2Flibrary',
-  itch: 'https://itch.io/login',
   ubisoft: 'https://account.ubisoft.com/',
   microsoft: 'https://account.microsoft.com/',
   alienware: 'https://www.alienwarearena.com/login',
@@ -39,7 +38,6 @@ const PERMISSIONS = {
   microsoft: ['https://redeem.microsoft.com/*', 'https://account.microsoft.com/*', 'https://www.microsoft.com/*', 'https://www.xbox.com/*', 'https://rewards.microsoft.com/*', 'https://login.live.com/*', 'https://account.xbox.com/*', 'https://www.gamerpower.com/*'],
   fanatical: ['https://fanatical.com/*', 'https://*.fanatical.com/*', 'https://www.gamerpower.com/*'],
   humble: ['https://www.humblebundle.com/*', 'https://*.humblebundle.com/*', 'https://www.gamerpower.com/*'],
-  itch: ['https://itch.io/*', 'https://*.itch.io/*', 'https://www.gamerpower.com/*'],
   ubisoft: ['https://www.ubisoft.com/*', 'https://*.ubisoft.com/*', 'https://www.gamerpower.com/*'],
   alienware: ['https://www.alienwarearena.com/*', 'https://*.alienwarearena.com/*', 'https://www.gamerpower.com/*'],
   giveaways: ['https://www.gamerpower.com/*'],
@@ -126,7 +124,7 @@ async function ensurePermission(store) {
 
 async function loadSettings() {
   const s = await chrome.storage.local.get({
-    epic: true, steam: true, gog: false, indiegala: false, prime: false, fanatical: false, humble: false, itch: false, ubisoft: false, microsoft: false, alienware: false, giveaways: false, discord: false, apps: false, ggdeals: false, fgf: false,
+    epic: true, steam: true, gog: false, indiegala: false, prime: false, fanatical: false, humble: false, ubisoft: false, microsoft: false, alienware: false, giveaways: false, discord: false, apps: false, ggdeals: false, fgf: false,
     autoClaim: true, listOnly: false, steamMinRating: 0, legacyEmail: '', showOwned: false, autoClick: true, closeTabAfterClaim: true, lastAutoClick: '',
     intervalHours: 6, reviewTime: 'any', claimedCount: 0, claimedIds: [], claimedKeys: [],
     lastGames: [], lastCheck: null, primeCodes: [], storeStatus: {}, claimResults: {}, searchProgress: null, lastSearchSummary: null,
@@ -142,7 +140,7 @@ async function loadSettings() {
   $('steamMinRating').value = String(s.steamMinRating);
   $('legacyEmail').value = s.legacyEmail || '';
   $('count').textContent = s.claimedCount + ' 🎁';
-  cache = { games: s.lastGames || [], claimedIds: s.claimedIds || [], claimedKeys: s.claimedKeys || [], codes: s.primeCodes || [], claimResults: s.claimResults || {}, noRetryGames: s.noRetryGames || {}, lastStoreCheck: s.lastStoreCheck || {} };
+  cache = { games: (s.lastGames || []).filter(g => STORE_KEYS.includes(g.store)), claimedIds: s.claimedIds || [], claimedKeys: s.claimedKeys || [], codes: s.primeCodes || [], claimResults: s.claimResults || {}, noRetryGames: s.noRetryGames || {}, lastStoreCheck: s.lastStoreCheck || {} };
   renderEpicAuth(s);
   renderLibraryStatus(s);
   renderSecurity(s);

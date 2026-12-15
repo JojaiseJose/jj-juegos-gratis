@@ -12,7 +12,7 @@
     "service_worker": "background.js"
   },
   "default_locale": "es",
-  "description": "Reclama juegos gratis y promos oficiales (Epic, Steam, GOG, IndieGala, Prime, Fanatical, Humble, itch.io, Ubisoft, Microsoft, Alienware, giveaways, Discord Nitro y apps) con tu sesión. Sin contraseñas. JJSoftware.",
+  "description": "Reclama juegos gratis y promos oficiales (Epic, Steam, GOG, IndieGala, Prime, Fanatical, Humble, Ubisoft, Microsoft, Alienware, giveaways, Discord Nitro y apps) con tu sesión. Sin contraseñas. JJSoftware.",
   "host_permissions": [
     "https://store-site-backend-static-ipv4.ak.epicgames.com/*",
     "https://store.epicgames.com/*",
@@ -55,8 +55,6 @@
     "https://*.fanatical.com/*",
     "https://www.humblebundle.com/*",
     "https://*.humblebundle.com/*",
-    "https://itch.io/*",
-    "https://*.itch.io/*",
     "https://www.ubisoft.com/*",
     "https://*.ubisoft.com/*",
     "https://www.alienwarearena.com/*",
@@ -92,7 +90,7 @@
     "tabs",
     "scripting"
   ],
-  "version": "1.4.3",
+  "version": "1.4.4",
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'self'"
   }

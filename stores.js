@@ -12,7 +12,7 @@ const JJ = (() => {
     epic: true, steam: true, gog: false, indiegala: false, prime: false,
     // Fuentes nuevas v1.4.0: desactivadas hasta que el usuario las active
     // y conceda su permiso opcional.
-    fanatical: false, humble: false, itch: false, ubisoft: false,
+    fanatical: false, humble: false, ubisoft: false,
     microsoft: false, alienware: false, giveaways: false, discord: false, apps: false, ggdeals: false, fgf: false,
     legacyEmail: '', // solo para canjes de Legacy Games; se guarda local
     autoClaim: true, listOnly: false, steamMinRating: 0,
@@ -360,7 +360,6 @@ const JJ = (() => {
     // pide además su dominio para sesión/reclamo. Solo al activarla.
     fanatical: ['https://fanatical.com/*', 'https://*.fanatical.com/*', 'https://www.gamerpower.com/*'],
     humble: ['https://www.humblebundle.com/*', 'https://*.humblebundle.com/*', 'https://www.gamerpower.com/*'],
-    itch: ['https://itch.io/*', 'https://*.itch.io/*', 'https://www.gamerpower.com/*'],
     ubisoft: ['https://www.ubisoft.com/*', 'https://*.ubisoft.com/*', 'https://www.gamerpower.com/*'],
     alienware: ['https://www.alienwarearena.com/*', 'https://*.alienwarearena.com/*', 'https://www.gamerpower.com/*'],
     giveaways: ['https://www.gamerpower.com/*'],
@@ -397,7 +396,7 @@ const JJ = (() => {
   // sin eval, CSP estricta en el manifest.
   const SAFE_DOMAINS = ['epicgames.com', 'steampowered.com', 'steamstatic.com',
     'gog.com', 'indiegala.com', 'indiegalacdn.com', 'amazon.com',
-    'fanatical.com', 'humblebundle.com', 'itch.io', 'ubisoft.com',
+    'fanatical.com', 'humblebundle.com', 'ubisoft.com',
     'microsoft.com', 'xbox.com', 'live.com', 'alienwarearena.com',
     'gamerpower.com', 'discord.com', 'gg.deals', 'bsky.app',
     'spotify.com', 'youtube.com', 'google.com', 'crunchyroll.com',
@@ -528,7 +527,7 @@ const JJ = (() => {
   // MARCADA como abierta por la extensión (registro por tabId en storage):
   // solo en esas pestañas el content script hace clic automático. Nunca en
   // la navegación normal del usuario.
-  const STORE_LABEL = { epic: 'Epic Games', steam: 'Steam', gog: 'GOG', indiegala: 'IndieGala', prime: 'Prime Gaming', fanatical: 'Fanatical', humble: 'Humble Bundle', itch: 'itch.io', ubisoft: 'Ubisoft Connect', microsoft: 'Microsoft / Xbox', alienware: 'Alienware Arena', giveaways: 'Más giveaways', discord: 'Discord Nitro', apps: 'Apps y códigos', ggdeals: 'GG.deals freebies', fgf: 'FreeGameFindings' };
+  const STORE_LABEL = { epic: 'Epic Games', steam: 'Steam', gog: 'GOG', indiegala: 'IndieGala', prime: 'Prime Gaming', fanatical: 'Fanatical', humble: 'Humble Bundle', ubisoft: 'Ubisoft Connect', microsoft: 'Microsoft / Xbox', alienware: 'Alienware Arena', giveaways: 'Más giveaways', discord: 'Discord Nitro', apps: 'Apps y códigos', ggdeals: 'GG.deals freebies', fgf: 'FreeGameFindings' };
 
   async function recordClaimResult(gameId, title, reason) {
     try {
@@ -760,7 +759,6 @@ const JJ = (() => {
     legacy:    { url: 'https://www.legacygames.com/redeem', msg: 'Legacy Games: no se pudo canjear solo; se abrió su página de canje.' },
     fanatical: { url: 'https://www.fanatical.com/en/account/login', msg: 'Fanatical: sesión no iniciada o expirada. Inicia sesión en fanatical.com en este Chrome.' },
     humble:    { url: 'https://www.humblebundle.com/login?goto=%2Fhome%2Flibrary', msg: 'Humble Bundle: sesión no iniciada o expirada. Inicia sesión en humblebundle.com en este Chrome.' },
-    itch:      { url: 'https://itch.io/login', msg: 'itch.io: sesión no iniciada o expirada. Inicia sesión en itch.io en este Chrome.' },
     ubisoft:   { url: 'https://account.ubisoft.com/', msg: 'Ubisoft: sesión no iniciada o expirada. Inicia sesión en ubisoft.com en este Chrome.' },
     alienware: { url: 'https://www.alienwarearena.com/login', msg: 'Alienware Arena: sesión no iniciada o expirada. Inicia sesión en alienwarearena.com en este Chrome.' },
     giveaways: { url: 'https://www.gamerpower.com/giveaways', msg: 'Giveaways: abre la página oficial de la oferta para reclamarla.' },
@@ -779,7 +777,6 @@ const JJ = (() => {
     legacy: /legacygames\.com\/(login|account)/i,
     fanatical: /fanatical\.com\/.*login/i,
     humble: /humblebundle\.com\/login/i,
-    itch: /itch\.io\/login/i,
     ubisoft: /ubisoft\.com\/.*login|connect\.ubisoft\.com\/login/i,
     alienware: /alienwarearena\.com\/login/i,
     giveaways: /gamerpower\.com\/login/i,
@@ -1288,7 +1285,7 @@ const JJ = (() => {
     if (/fanatical/.test(text)) return 'fanatical';
     if (/humble/.test(text)) return 'humble';
     if (/alienware/.test(text)) return 'alienware';
-    if (/itch\.io|itchio/.test(plat) || /itch\.io/.test(text)) return 'itch';
+    if (/itch/.test(plat) || /itch/.test(text)) return null; // fuente retirada: no listar
     if (/ubisoft/.test(plat)) return 'ubisoft';
     if (/(microsoft store|xbox)/.test(plat) && /(pc|windows)/.test(plat + ' ' + text)) return 'microsoft';
     // Ya cubiertas por sus tiendas propias: no duplicar en «Más giveaways».
@@ -1299,7 +1296,6 @@ const JJ = (() => {
   const GP_REQUIRES = {
     fanatical: 'Requiere cuenta Fanatical + newsletter + Steam vinculado con compra previa de $5; la clave Steam caduca en ~7 días: canjéala al recibirla y pégala en Códigos guardados.',
     humble: 'Requiere cuenta Humble; las claves gratis suelen exigir Humble Choice/membresía o newsletter. Si te da clave, guárdala en Códigos guardados.',
-    itch: 'Requiere cuenta itch.io: reclama con «Download or claim» durante la oferta para que quede en tu biblioteca.',
     ubisoft: 'Requiere cuenta Ubisoft Connect; el reclamo se completa en su página oficial/launcher.',
     microsoft: 'Requiere cuenta Microsoft/Xbox; algunas promos exigen Game Pass, dispositivo o región. Revisa los requisitos en la página oficial.',
     alienware: 'Requiere cuenta Alienware Arena y ARP/nivel según el giveaway; la clave se guarda en Códigos guardados.',
@@ -1309,7 +1305,7 @@ const JJ = (() => {
   };
   function gpToGame(it, storeKey) {
     const title = String(it.title || '')
-      .replace(/\s*\((Epic Games|Steam|itch\.?io|IndieGala|GOG|Stove)\)\s*/i, ' ')
+      .replace(/\s*\((Epic Games|Steam|IndieGala|GOG|Stove)\)\s*/i, ' ')
       .replace(/\s*(Steam Key\s*)?Giveaway\s*$/i, '').trim();
     const ends = it.end_date && it.end_date !== 'N/A' ? it.end_date.replace(' ', 'T') : null;
     return markSuspicious({
@@ -1322,10 +1318,9 @@ const JJ = (() => {
       slug: String(it.open_giveaway_url || '').split('/').filter(Boolean).pop() || '',
       ends: ends && !isNaN(new Date(ends)) ? new Date(ends).toISOString() : null,
       requires: GP_REQUIRES[storeKey] || '',
-      // Solo itch.io se reclama con clic automático tras verificar
-      // biblioteca; el resto exige requisitos (newsletter, ARP, membresía,
-      // launcher) y se abre su página oficial sin prometer automático.
-      manualOnly: storeKey !== 'itch',
+      // Las fuentes del feed exigen requisitos (newsletter, ARP, membresía,
+      // launcher): se abre su página oficial sin prometer automático.
+      manualOnly: true,
       codeStore: /steam/i.test(it.platforms || '') ? 'steam'
         : /epic/i.test(it.platforms || '') ? 'epic'
         : /gog/i.test(it.platforms || '') ? 'gog'
@@ -1359,17 +1354,6 @@ const JJ = (() => {
       message: (game.requires || 'Completa el reclamo en la página oficial.') +
         ' Si te entrega un código, pégalo en «Códigos guardados» del popup para copiarlo/canjearlo.' };
   }
-  async function claimItch(game) {
-    const gate = await gateClaim(game); if (gate) return gate;
-    // Resolver el redirect del feed a la página real del juego en itch.io
-    // y abrirla marcada para el clic automático en «Download or claim».
-    try {
-      const r = await safeFetch('itch', game.url, { credentials: 'omit' });
-      const finalUrl = r.url || game.url;
-      if (/itch\.io/i.test(finalUrl)) return openManual(finalUrl, game);
-    } catch (e) { if (e.sessionExpired) return sessionResult('itch'); }
-    return openManual(game.url, game);
-  }
   async function cookieLoggedIn(storeKey, domains, re) {
     if (!(await hasPermission(storeKey))) return false;
     for (const domain of [].concat(domains)) {
@@ -1400,7 +1384,6 @@ const JJ = (() => {
     (await cookieLoggedIn('humble', 'humblebundle.com', /^_simpleauth_sess$/i)) &&
     probeLoggedIn('humble', 'https://www.humblebundle.com/home/library',
       /sign out|log out|my library|humble choice/i);
-  const itchLoggedIn = () => cookieLoggedIn('itch', 'itch.io', /^itchio$/i);
   const ubisoftLoggedIn = async () =>
     (await cookieLoggedIn('ubisoft', ['ubisoft.com', 'account.ubisoft.com', 'connect.ubisoft.com'],
       /^(secure_session|ubi.*|auth.*|session.*)$/i)) ||
@@ -1473,14 +1456,14 @@ const JJ = (() => {
       description: 'Vincula Xbox Game Pass a Discord: 250 Orbs al mes y multiplicador 1.2x en Quests para llegar antes a créditos de Nitro.',
       requires: 'Requiere suscripción Xbox Game Pass activa y cuentas vinculadas.' }
   ];
-  // Alcance de búsqueda (decisión final del usuario v1.4.3): «Buscar
+  // Alcance de búsqueda (decisión del usuario): «Buscar
   // ahora» y las revisiones buscan en TODAS las fuentes agregadas y en
   // los agregadores legítimos (GamerPower, GG.deals, FreeGameFindings)
   // para descubrir promos/giveaways nuevos, enlazando siempre a la
   // página oficial de reclamo. El interruptor de cada fuente solo manda
   // en el reclamo automático/avisos, no en si se busca o se lista.
   const AUTO_STORES = ['epic', 'steam', 'gog', 'indiegala', 'prime',
-    'fanatical', 'humble', 'itch', 'ubisoft', 'microsoft', 'alienware',
+    'fanatical', 'humble', 'ubisoft', 'microsoft', 'alienware',
     'giveaways', 'discord', 'apps', 'ggdeals', 'fgf'];
   async function listDiscord() {
     const now = Date.now();
@@ -1861,19 +1844,6 @@ const JJ = (() => {
     return { owned: out, total: games.length, label: games.length + ' ofertas de Prime revisadas, ' + out.size + ' ya reclamadas' };
   }
 
-  async function ownedItch(games) {
-    if (!(await itchLoggedIn())) return null;
-    const r = await safeFetch('itch', 'https://itch.io/my-purchases', { credentials: 'include' });
-    if (!r.ok || /itch\.io\/login/i.test(r.url)) return null;
-    const html = (await r.text()).toLowerCase();
-    const out = new Set();
-    for (const g of games) {
-      const slug = String(g.slug || '').toLowerCase();
-      if ((slug && slug.length > 2 && html.includes(slug)) ||
-          html.includes(normalizeTitle(g.title))) out.add(g.id);
-    }
-    return { owned: out, total: null, label: 'biblioteca de itch.io revisada con tu sesión' };
-  }
   // Fuentes sin biblioteca verificable por web: manda la memoria local
   // + botón «Ya lo tengo»; el popup muestra el estado con aviso.
   const ownedUnavailable = async () => null;
@@ -1975,7 +1945,6 @@ const JJ = (() => {
     prime:     { label: 'Prime Gaming', list: listPrime,   claim: claimPrime,     loggedIn: primeLoggedIn, owned: ownedPrime },
     fanatical: { label: 'Fanatical', list: () => listFromFeed('fanatical'), claim: claimManualPage, loggedIn: fanaticalLoggedIn, owned: ownedUnavailable },
     humble:    { label: 'Humble Bundle', list: () => listFromFeed('humble'), claim: claimManualPage, loggedIn: humbleLoggedIn, owned: ownedUnavailable },
-    itch:      { label: 'itch.io', list: () => listFromFeed('itch'), claim: claimItch, loggedIn: itchLoggedIn, owned: ownedItch },
     ubisoft:   { label: 'Ubisoft Connect', list: () => listFromFeed('ubisoft'), claim: claimManualPage, loggedIn: ubisoftLoggedIn, owned: ownedUnavailable },
     microsoft: { label: 'Microsoft / Xbox', list: () => listFromFeed('microsoft'), claim: claimManualPage, loggedIn: microsoftLoggedIn, owned: ownedUnavailable },
     alienware: { label: 'Alienware Arena', list: () => listFromFeed('alienware'), claim: claimManualPage, loggedIn: alienwareLoggedIn, owned: ownedUnavailable },
@@ -2012,7 +1981,7 @@ const JJ = (() => {
     const storeStatus = {};
     const sessionStores = new Set(); // una sola pestaña de login por tienda
     // Resumen/progreso para el botón «Buscar ahora» del popup.
-    // Alcance final: se busca en TODAS las fuentes agregadas (las 16) y
+    // Alcance final: se busca en TODAS las fuentes agregadas (las 15) y
     // en los agregadores legítimos, sin depender del interruptor. El
     // interruptor solo decide el reclamo automático de esa fuente; sin
     // permiso/sesión la fuente se salta con aviso (Nitro/Apps muestran

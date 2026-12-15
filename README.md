@@ -1,10 +1,10 @@
 # JJ Juegos Gratis 🎁
 
-Extensión de Chrome (Manifest V3) que detecta **juegos gratis por tiempo limitado, giveaways, códigos y promociones oficiales** en 16 fuentes y los reclama automáticamente usando la sesión que ya tienes iniciada en tu navegador, verificando antes tu biblioteca para no reclamar dos veces lo que ya tienes.
+Extensión de Chrome (Manifest V3) que detecta **juegos gratis por tiempo limitado, giveaways, códigos y promociones oficiales** en 15 fuentes y los reclama automáticamente usando la sesión que ya tienes iniciada en tu navegador, verificando antes tu biblioteca para no reclamar dos veces lo que ya tienes.
 
 **Nunca pide ni guarda contraseñas.** Hecha por **JJSoftware**. Implementación original.
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.4.3-purple) ![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.4.4-purple) ![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)
 
 ## Fuentes
 
@@ -15,7 +15,6 @@ Extensión de Chrome (Manifest V3) que detecta **juegos gratis por tiempo limita
 | GOG | Juegos a $0 / giveaways | Automático intentado | Real (`/user/data/games`) |
 | IndieGala | Freebies + Rueda de la Fortuna | Automático intentado (ADD TO LIBRARY) | Real (tu página `/library`) |
 | Prime Gaming | Ofertas con tu sesión Amazon | Automático intentado; códigos guardados en el popup | Estado «ya reclamado» del listado |
-| itch.io | Feed GamerPower | Clic automático en pestaña marcada | Real (`itch.io/my-purchases`) |
 | Fanatical, Humble Bundle, Ubisoft Connect, Microsoft/Xbox, Alienware Arena, Más giveaways | Feed público de GamerPower | Manual: abre la página oficial con sus requisitos | Memoria local + botón «Ya lo tengo» |
 | Discord Nitro | Promos oficiales + feed filtrado | Manual: página oficial | Memoria local |
 | Apps y códigos | Promos oficiales (Spotify, YouTube Premium, Crunchyroll, Game Pass, Proton VPN…) | Manual: página oficial | Memoria local |
@@ -25,7 +24,7 @@ Datos de giveaways de [GamerPower](https://www.gamerpower.com/) (API pública gr
 
 ## Funciones
 
-- **🔎 Buscar ahora**: revisa las 16 fuentes al momento, con progreso por fuente y resumen. Revisiones automáticas al abrir el navegador, cada hora, 6 h, 12 h o diaria a la hora que elijas.
+- **🔎 Buscar ahora**: revisa las 15 fuentes al momento, con progreso por fuente y resumen. Revisiones automáticas al abrir el navegador, cada hora, 6 h, 12 h o diaria a la hora que elijas.
 - **Auto-reclamar** con interruptor, modo **Solo listar**, filtro de valoración de Steam y contador de reclamados.
 - **Verificador de biblioteca obligatorio** antes de reclamar o abrir cualquier pestaña: lo ya poseído se descarta, no cuenta como nuevo y no se reabre. Memoria permanente multi-clave y botón **«Ya lo tengo»** / **«Deshacer descarte»**.
 - **Clic automático** solo en pestañas que la extensión abrió para reclamar (p. ej. «Agregar a la biblioteca» de Epic en compra $0). Si aparece captcha o verificación humana, se detiene y te deja la pestaña lista para un clic: nunca intenta resolver captchas.
@@ -34,7 +33,7 @@ Datos de giveaways de [GamerPower](https://www.gamerpower.com/) (API pública gr
 
 ## Instalación (modo desarrollador)
 
-1. Descarga `JJ-Juegos-Gratis-v1.4.3.zip` desde [Releases](../../releases) (o el zip en la carpeta `releases/` de este repo) y descomprímelo en una carpeta que no vayas a borrar.
+1. Descarga `JJ-Juegos-Gratis-v1.4.4.zip` desde [Releases](../../releases) (o el zip en la carpeta `releases/` de este repo) y descomprímelo en una carpeta que no vayas a borrar.
 2. Abre Chrome y entra a `chrome://extensions`.
 3. Activa **Modo de desarrollador** (arriba a la derecha).
 4. Pulsa **Cargar sin empaquetar** y selecciona la carpeta descomprimida.
@@ -78,7 +77,7 @@ _Pendientes: ver `docs/capturas/`._
 
 ## Descargo
 
-Proyecto independiente de **JJSoftware**, **sin afiliación** con Epic Games, Valve/Steam, GOG, IndieGala, Amazon, Fanatical, Humble Bundle, itch.io, Ubisoft, Microsoft/Xbox, Alienware, Discord, Spotify, Google, Crunchyroll, Proton, Netflix, GamerPower, GG.deals ni ninguna otra marca mencionada. Todas las marcas pertenecen a sus respectivos dueños.
+Proyecto independiente de **JJSoftware**, **sin afiliación** con Epic Games, Valve/Steam, GOG, IndieGala, Amazon, Fanatical, Humble Bundle, Ubisoft, Microsoft/Xbox, Alienware, Discord, Spotify, Google, Crunchyroll, Proton, Netflix, GamerPower, GG.deals ni ninguna otra marca mencionada. Todas las marcas pertenecen a sus respectivos dueños.
 
 ## Licencia
 
