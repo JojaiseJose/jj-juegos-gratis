@@ -1,0 +1,63 @@
+*{box-sizing:border-box;font-family:system-ui,Segoe UI,Roboto,sans-serif}
+body{width:360px;margin:0;background:#14101f;color:#f3f0ff}
+header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#3b1470,#7c3aed)}
+header img{width:36px;height:36px}
+h1{font-size:16px;margin:0}
+#sub{margin:0;font-size:11px;opacity:.85}
+#count{margin-left:auto;font-weight:700;background:rgba(255,255,255,.15);padding:4px 10px;border-radius:999px}
+section{padding:10px 14px;display:flex;gap:14px;flex-wrap:wrap;border-bottom:1px solid #2a2145;font-size:13px}
+#opts{justify-content:space-between}
+select{background:#241a45;color:#fff;border:1px solid #453372;border-radius:6px;padding:2px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#666;vertical-align:middle}
+.dot.on{background:#4ade80}
+.dot.off{background:#f87171}
+.dot.neutral{background:#e5e7eb}
+.sessionRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.loginBtn{font-size:11px;padding:3px 8px;border-radius:6px}
+#searchNow,#searchNowGames{display:block;width:calc(100% - 28px);margin:12px 14px 6px;padding:11px;border:0;border-radius:10px;background:#0e7490;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+#searchNow:hover,#searchNowGames:hover{background:#0891b2}
+#searchNow:disabled,#searchNowGames:disabled{opacity:.5;cursor:wait}
+#claimNow{display:block;width:calc(100% - 28px);margin:12px 14px 6px;padding:11px;border:0;border-radius:10px;background:#7c3aed;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+#claimNow:hover{background:#8b4df0}
+#claimNow:disabled{opacity:.5;cursor:wait}
+#status{margin:4px 14px;font-size:12px;color:#c4b5fd;min-height:16px}
+#games{list-style:none;margin:6px 0;padding:0 14px;max-height:320px;overflow:auto}
+#games li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #241a45}
+#games img{width:86px;height:40px;object-fit:cover;border-radius:6px;background:#241a45}
+#games .t{flex:1;font-size:13px}
+#games .s{font-size:11px;color:#a78bfa;text-transform:uppercase}
+#games button{background:#2e1065;color:#e9d5ff;border:1px solid #7c3aed;border-radius:8px;padding:6px 10px;cursor:pointer;font-size:12px}
+.empty{font-size:13px;color:#a78bfa;padding:10px 0}
+footer{padding:10px 14px;font-size:11px;color:#8b7fb8;line-height:1.5}
+.warn{margin:6px 14px;font-size:12px;color:#fbbf24}
+.secondary{display:block;width:calc(100% - 28px);margin:0 14px 6px;padding:9px;border:1px solid #7c3aed;border-radius:10px;background:#2e1065;color:#e9d5ff;font-size:13px;font-weight:600;cursor:pointer}
+#tabs{display:flex;gap:4px;padding:6px 14px 0;flex-wrap:wrap}
+#tabs button{background:#241a45;color:#c4b5fd;border:1px solid #453372;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
+#tabs button.active{background:#7c3aed;color:#fff;border-color:#7c3aed}
+#games .x{font-size:11px;color:#8b7fb8}
+#codesBox{padding:8px 14px;border-top:1px solid #2a2145}
+#codesBox h2{font-size:13px;margin:4px 0}
+#codes{list-style:none;margin:0;padding:0;max-height:160px;overflow:auto}
+#codes li{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #241a45;font-size:13px}
+#codes .t{flex:1}
+#codes code{color:#fbbf24;font-size:12px;word-break:break-all}
+#codes button{background:#2e1065;color:#e9d5ff;border:1px solid #7c3aed;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:12px}
+#addCode{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+#addCode input{flex:1;min-width:90px;background:#241a45;color:#fff;border:1px solid #453372;border-radius:6px;padding:6px;font-size:12px}
+#addCode button{background:#7c3aed;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:12px;font-weight:700}
+#mainTabs{display:flex;gap:6px;padding:8px 14px 0}
+#mainTabs button{flex:1;background:#241a45;color:#c4b5fd;border:1px solid #453372;border-radius:10px;padding:8px;font-size:13px;font-weight:700;cursor:pointer}
+#mainTabs button.active{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.hint{margin:4px 14px;font-size:11px;color:#8b7fb8;line-height:1.45}
+.notice{margin:6px 14px;font-size:12px;color:#fbbf24;background:#2a2145;border-radius:8px;padding:7px 10px}
+.notice a{color:#c4b5fd;font-weight:700}
+#games .card img{width:96px;height:54px}
+#games .d{font-size:11px;color:#a78bfa;line-height:1.35}
+.legacyMail{display:block;margin-top:10px;font-size:12px;color:#c4b5fd}
+.legacyMail input{display:block;width:100%;margin-top:4px;background:#241a45;color:#fff;border:1px solid #453372;border-radius:6px;padding:6px;font-size:12px}
+#codes select{background:#241a45;color:#fff;border:1px solid #453372;border-radius:6px;padding:4px;font-size:11px}
+
+#games .cover-ph{width:96px;height:54px;flex:0 0 96px;display:flex;align-items:center;justify-content:center;font-size:24px;border-radius:6px;background:linear-gradient(135deg,#7c3aed,#241a45)}
+
+#games .actions{display:flex;flex-direction:column;gap:6px}
+#games .ownBtn{background:transparent;color:#a78bfa;border:1px solid #453372;font-size:11px;padding:5px 8px}

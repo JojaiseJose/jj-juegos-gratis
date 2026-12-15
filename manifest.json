@@ -1,0 +1,99 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "JJ Juegos Gratis"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "default_locale": "es",
+  "description": "Reclama juegos gratis y promos oficiales (Epic, Steam, GOG, IndieGala, Prime, Fanatical, Humble, itch.io, Ubisoft, Microsoft, Alienware, giveaways, Discord Nitro y apps) con tu sesión. Sin contraseñas. JJSoftware.",
+  "host_permissions": [
+    "https://store-site-backend-static-ipv4.ak.epicgames.com/*",
+    "https://store.epicgames.com/*",
+    "https://www.epicgames.com/*",
+    "https://accounts.epicgames.com/*",
+    "https://epicgames.com/*",
+    "https://api.epicgames.dev/*",
+    "https://store.steampowered.com/*",
+    "https://login.steampowered.com/*",
+    "https://steamcommunity.com/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "JJ Juegos Gratis",
+  "optional_host_permissions": [
+    "https://www.gog.com/*",
+    "https://embed.gog.com/*",
+    "https://login.gog.com/*",
+    "https://auth.gog.com/*",
+    "https://www.indiegala.com/*",
+    "https://freebies.indiegala.com/*",
+    "https://gaming.amazon.com/*",
+    "https://luna.amazon.com/*",
+    "https://www.amazon.com/*",
+    "https://redeem.microsoft.com/*",
+    "https://account.microsoft.com/*",
+    "https://www.legacygames.com/*",
+    "https://legacygames.com/*",
+    "https://gog.com/*",
+    "https://*.gog.com/*",
+    "https://indiegala.com/*",
+    "https://*.indiegala.com/*",
+    "https://*.ol.epicgames.com/*",
+    "https://library-service.live.use1a.on.epicgames.com/*",
+    "https://fanatical.com/*",
+    "https://*.fanatical.com/*",
+    "https://www.humblebundle.com/*",
+    "https://*.humblebundle.com/*",
+    "https://itch.io/*",
+    "https://*.itch.io/*",
+    "https://www.ubisoft.com/*",
+    "https://*.ubisoft.com/*",
+    "https://www.alienwarearena.com/*",
+    "https://*.alienwarearena.com/*",
+    "https://www.gamerpower.com/*",
+    "https://discord.com/*",
+    "https://*.discord.com/*",
+    "https://support.discord.com/*",
+    "https://www.microsoft.com/*",
+    "https://www.xbox.com/*",
+    "https://rewards.microsoft.com/*",
+    "https://rewards.bing.com/*",
+    "https://www.spotify.com/*",
+    "https://www.youtube.com/*",
+    "https://www.crunchyroll.com/*",
+    "https://proton.me/*",
+    "https://vpn.proton.com/*",
+    "https://www.netflix.com/*",
+    "https://gg.deals/*",
+    "https://bsky.app/*",
+    "https://public.api.bsky.app/*",
+    "https://login.live.com/*",
+    "https://account.xbox.com/*",
+    "https://accounts.spotify.com/*",
+    "https://accounts.google.com/*",
+    "https://account.proton.me/*"
+  ],
+  "permissions": [
+    "storage",
+    "alarms",
+    "cookies",
+    "notifications",
+    "tabs",
+    "scripting"
+  ],
+  "version": "1.4.3",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'self'"
+  }
+}

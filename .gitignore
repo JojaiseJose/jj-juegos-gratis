@@ -1,0 +1,19 @@
+# Dependencias y herramientas
+node_modules/
+.npm/
+
+# Empaquetado local de Chrome (la clave privada NUNCA se sube)
+*.pem
+*.crx
+
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Datos locales / temporales
+*.log
+.tmp/
