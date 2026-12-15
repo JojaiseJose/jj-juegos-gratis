@@ -15,7 +15,7 @@ const LOGIN_URL = {
   microsoft: 'https://account.microsoft.com/',
   alienware: 'https://www.alienwarearena.com/login',
   giveaways: 'https://www.gamerpower.com/giveaways',
-  discord: 'https://discord.com/login',
+  discord: 'https://discord.com/app',
   apps: 'https://www.spotify.com/premium/',
   ggdeals: 'https://gg.deals/freebies/',
   fgf: 'https://bsky.app/profile/freegamefindings.bsky.social'
@@ -566,7 +566,7 @@ async function refreshSessions() {
         $('dot-' + k).className = 'dot ' + (state === 'in' ? 'on' : state === 'out' ? 'off' : 'neutral');
         $('dot-' + k).title = { in: '🟢 Sesión iniciada', out: '🔴 Sin sesión',
           nopermission: '⚪ Sin permiso', noaccount: '⚪ Sin cuenta',
-          unknown: '⚪ Sesión no detectable' }[state] || state;
+          unknown: '⚪ Abre Discord para comprobar tu sesión' }[state] || state;
       }
     }
     const active = STORE_KEYS.filter(k => settings[k]);
@@ -604,8 +604,9 @@ async function refreshSessions() {
         dot: state === 'out' ? 'off' : 'neutral',
         title: STORE_LABEL[k] + ': ' + (state === 'out' ? 'sin sesión en este navegador'
           : state === 'nopermission' ? 'sin permiso para detectar tu sesión'
-          : 'sesión no detectable desde la extensión'),
-        btn: state === 'nopermission' ? 'Permiso + Entrar' : 'Entrar',
+          : 'abre Discord para comprobar tu sesión'),
+        btn: state === 'nopermission' ? 'Permiso + Entrar'
+          : (k === 'discord' && state === 'unknown') ? 'Abrir Discord' : 'Entrar',
         onclick: () => openLogin(k, LOGIN_URL[k], STORE_LABEL[k]) });
     }
     if (settings.epic && !s.epicOAuth) {

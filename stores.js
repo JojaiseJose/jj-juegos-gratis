@@ -49,6 +49,7 @@ const JJ = (() => {
     lastDiscard: null, // {store,title,reason,ts} último descarte (diagnóstico)
     lastStoreCheck: {}, // tienda -> {ts,count,error} última búsqueda por pestaña
     epicAuthEnc: null, // token Epic CIFRADO AES-GCM {iv,data}; en claro nunca
+    discordSessionKnown: null, // último estado Discord comprobado {in,ts}: solo booleano, nunca el token
     activityLog: [] // registro local: dominios contactados y cuándo (sin datos sensibles)
   };
 
@@ -1441,16 +1442,79 @@ const JJ = (() => {
     (await cookieLoggedIn('alienware', 'alienwarearena.com', /^(PHPSESSID|REMEMBERME|remember.*|auth.*|session.*)$/i)) &&
     probeLoggedIn('alienware', 'https://www.alienwarearena.com/account',
       /sign out|log out|my account|control center|arp/i);
-  // Discord guarda el token en localStorage, no en una cookie legible:
-  // la sesión no es detectable desde la extensión (estado «unknown»).
-  const discordLoggedIn = async () => false;
+  // Discord guarda su sesión en localStorage (token), no en una cookie:
+  // __dcfduid/__sdcfduid existen también sin sesión y la API sin
+  // Authorization da 401 aunque haya sesión web, así que ni cookies ni
+  // sonda fetch sirven. Detección por EXISTENCIA, sin tocar credenciales:
+  // si hay una pestaña de discord.com abierta se inyecta una comprobación
+  // que devuelve SOLO un booleano (hay sesión sí/no); el token nunca se
+  // lee fuera de la página, no se devuelve, no se guarda ni se envía.
+  // Respaldo por URL: una pestaña en /channels/ implica sesión (sin ella
+  // Discord manda a /login) y una en /login implica sin sesión.
+  // Sin pestaña de Discord se usa el último estado comprobado (booleano
+  // + fecha, caduca a los 30 días); si nunca se comprobó: «unknown» y el
+  // popup ofrece abrir Discord para comprobarlo.
+  async function discordSession() { // true | false | null (sin comprobar)
+    if (!(await hasPermission('discord'))) return null;
+    let tabs = [];
+    try {
+      tabs = await chrome.tabs.query({ url: ['https://discord.com/*', 'https://*.discord.com/*'] });
+    } catch (_) {}
+    let sawLogin = false, sawChannels = false;
+    for (const t of tabs || []) {
+      let u; try { u = new URL(t.url || ''); } catch (_) { continue; }
+      if (!/(^|\.)discord\.com$/i.test(u.hostname)) continue;
+      if (/^\/(login|register)/i.test(u.pathname)) { sawLogin = true; continue; }
+      if (/^\/channels\//i.test(u.pathname)) sawChannels = true;
+      if (t.id != null && chrome.scripting) {
+        try {
+          const [res] = await chrome.scripting.executeScript({
+            target: { tabId: t.id },
+            // Solo existencia: el valor jamás sale de la página.
+            func: () => {
+              try {
+                const v = window.localStorage.getItem('token');
+                return typeof v === 'string' && v.length > 10 && v !== 'null';
+              } catch (_) { return null; }
+            }
+          });
+          if (res && res.result === true) {
+            await saveSettings({ discordSessionKnown: { in: true, ts: Date.now() } });
+            return true;
+          }
+          if (res && res.result === false && /^\/(app|channels)/i.test(u.pathname)) {
+            await saveSettings({ discordSessionKnown: { in: false, ts: Date.now() } });
+            return false;
+          }
+        } catch (_) { /* pestaña descartada/cargando: vale el respaldo URL */ }
+      }
+    }
+    if (sawChannels) {
+      await saveSettings({ discordSessionKnown: { in: true, ts: Date.now() } });
+      return true;
+    }
+    if (sawLogin) {
+      await saveSettings({ discordSessionKnown: { in: false, ts: Date.now() } });
+      return false;
+    }
+    try {
+      const st = await getSettings();
+      const k = st.discordSessionKnown;
+      if (k && Date.now() - (k.ts || 0) < 30 * 24 * 3600 * 1000) return !!k.in;
+    } catch (_) {}
+    return null;
+  }
+  const discordLoggedIn = async () => (await discordSession()) === true;
   // Estado de sesión por fuente para el panel del popup:
   // in 🟢 / out 🔴 / nopermission ⚪ / noaccount ⚪ / unknown ⚪
   const NO_ACCOUNT_SOURCES = ['giveaways', 'ggdeals', 'fgf', 'apps'];
   async function sessionState(key) {
     if (NO_ACCOUNT_SOURCES.includes(key)) return { state: 'noaccount' };
     if (!(await hasPermission(key))) return { state: 'nopermission' };
-    if (key === 'discord') return { state: 'unknown' };
+    if (key === 'discord') {
+      const d = await discordSession();
+      return { state: d === true ? 'in' : d === false ? 'out' : 'unknown' };
+    }
     try {
       return { state: (await STORES[key].loggedIn()) ? 'in' : 'out' };
     } catch (_) { return { state: 'out' }; }
