@@ -8,9 +8,9 @@
 <body>
 <header>
   <img src="icons/icon48.png" alt="">
-  <div>
+  <div class="headText">
     <h1>JJ Juegos Gratis</h1>
-    <p id="sub">Epic · Steam · GOG · IndieGala · Prime · Fanatical · Humble · Ubisoft · Microsoft · Alienware · Giveaways · Discord Nitro · Apps</p>
+    <p id="sub">15 fuentes · Epic · Steam · GOG · Prime y más</p>
   </div>
   <div id="count" title="Juegos reclamados">0 🎁</div>
 </header>
@@ -21,110 +21,130 @@
 </nav>
 
 <div id="view-settings">
-  <p class="hint">🟢 sesión iniciada · 🔴 sin sesión [Iniciar sesión] · ⚪ sin permiso/sin cuenta. El login es siempre en la página oficial de cada tienda; la extensión nunca pide tu contraseña.</p>
-  <div id="sessionNotices"></div>
-  <p id="primeWarn" class="warn" hidden>⚠️ Tu cuenta de Amazon parece no tener Prime activo: las ofertas de Prime Gaming requieren suscripción Prime.</p>
-
-  <section id="stores">
-    <label><input type="checkbox" id="epic"> Epic <span class="dot" id="dot-epic"></span></label>
-    <label><input type="checkbox" id="steam"> Steam <span class="dot" id="dot-steam"></span></label>
-    <label><input type="checkbox" id="gog"> GOG <span class="dot" id="dot-gog"></span></label>
-    <label><input type="checkbox" id="indiegala"> IndieGala <span class="dot" id="dot-indiegala"></span></label>
-    <label><input type="checkbox" id="prime"> Prime <span class="dot" id="dot-prime"></span></label>
-    <label><input type="checkbox" id="fanatical"> Fanatical <span class="dot" id="dot-fanatical"></span></label>
-    <label><input type="checkbox" id="humble"> Humble <span class="dot" id="dot-humble"></span></label>
-    <label><input type="checkbox" id="ubisoft"> Ubisoft <span class="dot" id="dot-ubisoft"></span></label>
-    <label><input type="checkbox" id="microsoft"> Microsoft/Xbox <span class="dot" id="dot-microsoft"></span></label>
-    <label><input type="checkbox" id="alienware"> Alienware <span class="dot" id="dot-alienware"></span></label>
-    <label><input type="checkbox" id="giveaways"> Más giveaways <span class="dot" id="dot-giveaways"></span></label>
-    <label><input type="checkbox" id="discord"> Discord Nitro <span class="dot" id="dot-discord"></span></label>
-    <label><input type="checkbox" id="apps"> Apps y códigos <span class="dot" id="dot-apps"></span></label>
-    <label><input type="checkbox" id="ggdeals"> GG.deals <span class="dot" id="dot-ggdeals"></span></label>
-    <label><input type="checkbox" id="fgf"> FreeGameFindings <span class="dot" id="dot-fgf"></span></label>
-  </section>
-  <p class="hint">Al instalar solo Epic y Steam tienen acceso. Al activar cualquier otra fuente, Chrome te pedirá su permiso en ese momento. Giveaways/GG.deals/FreeGameFindings solo listan avisos (feed GamerPower/RSS) y abren la página oficial; Discord Nitro y Apps solo promos oficiales.</p>
-
-  <section id="opts">
-    <label><input type="checkbox" id="autoClaim"> Auto-reclamar</label>
-    <label><input type="checkbox" id="listOnly"> Solo listar juegos</label>
-    <label><input type="checkbox" id="autoClick"> Clic automático al reclamar</label>
-    <p class="hint">Si una tienda exige abrir su página (p. ej. Epic «Agregar a la biblioteca»), la extensión hace ese clic sola, solo en la pestaña que ella abrió. Si aparece captcha, se detiene y te deja la pestaña.</p>
-    <label><input type="checkbox" id="closeTabAfterClaim"> Cerrar pestaña tras reclamar</label>
-    <label><input type="checkbox" id="allowUnverifiedClaim"> Reclamar aunque no se pueda verificar biblioteca</label>
-    <p class="hint">Apagado por defecto: antes de reclamar se verifica tu biblioteca en cada tienda y, si no se puede verificar (sin sesión, sin permiso o Epic sin conectar), no se abre ninguna pestaña de esa tienda. Actívalo solo como respaldo con la memoria local.</p>
-    <p class="hint">Con «Solo listar» la extensión muestra los juegos gratis sin reclamarlos; reclamas tú desde la lista.</p>
-    <label>Revisar
-      <select id="interval">
-        <option value="0">solo al abrir el navegador</option>
-        <option value="1">cada hora</option>
-        <option value="6">cada 6 horas</option>
-        <option value="12">cada 12 horas</option>
-        <option value="24">una vez al día</option>
-      </select>
-    </label>
-    <label>a las
-      <select id="reviewTime"></select>
-    </label>
-    <label>Steam: mín. reseñas positivas
-      <select id="steamMinRating">
-        <option value="0">sin filtro</option>
-        <option value="50">50%</option>
-        <option value="70">70%</option>
-        <option value="80">80%</option>
-        <option value="90">90%</option>
-      </select>
-    </label>
-  </section>
-
-  <button id="epicConnect" class="secondary">🔗 Conectar Epic (verificar biblioteca)</button>
-  <button id="epicDisconnect" class="secondary" hidden>Desconectar Epic</button>
-  <p id="epicAuthStatus" class="hint"></p>
-  <p class="hint">Opcional y sin contraseña: autorizas una vez en la página oficial de Epic y la extensión guarda el token <b>cifrado</b> solo en este navegador para leer tu biblioteca y descartar lo que ya tienes. «Desconectar Epic» borra tokens y clave.</p>
-  <div id="libraryStatus"></div>
-  <button id="grantPerms" class="secondary" hidden>🔐 Conceder permisos de las tiendas activadas</button>
-  <button id="searchNow">🔎 Buscar ahora</button>
-  <p class="hint">Busca de inmediato en <b>todas las páginas/fuentes</b> (las 15 + agregadores GamerPower, GG.deals y FreeGameFindings), sin esperar el horario y sin depender del interruptor. El interruptor solo manda en el reclamo automático y los avisos.</p>
-  <button id="claimNow">🎮 Reclamar ahora</button>
-  <p id="lastCheck" class="hint"></p>
-  <button id="wheel" class="secondary">🎡 Girar Rueda de la Fortuna (IndieGala)</button>
+  <div class="actionsRow">
+    <button id="searchNow">🔎 Buscar ahora</button>
+    <button id="claimNow">🎮 Reclamar</button>
+  </div>
   <p id="status">Listo.</p>
+  <p id="lastCheck" class="hint"></p>
+  <p id="primeWarn" class="warn" hidden>⚠️ Tu cuenta de Amazon parece no tener Prime activo: las ofertas de Prime Gaming requieren suscripción Prime.</p>
+  <button id="grantPerms" class="secondary" hidden>🔐 Conceder permisos de las tiendas activadas</button>
 
-  <section id="codesBox">
-    <h2>🔑 Códigos guardados</h2>
-    <ul id="codes"></ul>
-    <div id="addCode">
-      <input id="codeTitle" placeholder="Juego">
-      <input id="codeValue" placeholder="Pega el código">
-      <select id="codeStore">
-        <option value="epic">Epic</option>
-        <option value="steam">Steam</option>
-        <option value="gog">GOG</option>
-        <option value="microsoft">Microsoft</option>
-        <option value="legacy">Legacy</option>
-        <option value="amazon">Amazon Games</option>
-        <option value="discord">Discord</option>
-        <option value="ubisoft">Ubisoft</option>
-      </select>
-      <button id="saveCode">Guardar</button>
+  <details class="fold" open>
+    <summary>🧩 Fuentes <span class="sumHint">qué buscar y reclamar</span></summary>
+    <div class="foldBody">
+      <section id="stores" class="grid2">
+        <label><input type="checkbox" id="epic"> Epic <span class="dot" id="dot-epic"></span></label>
+        <label><input type="checkbox" id="steam"> Steam <span class="dot" id="dot-steam"></span></label>
+        <label><input type="checkbox" id="gog"> GOG <span class="dot" id="dot-gog"></span></label>
+        <label><input type="checkbox" id="indiegala"> IndieGala <span class="dot" id="dot-indiegala"></span></label>
+        <label><input type="checkbox" id="prime"> Prime <span class="dot" id="dot-prime"></span></label>
+        <label><input type="checkbox" id="fanatical"> Fanatical <span class="dot" id="dot-fanatical"></span></label>
+        <label><input type="checkbox" id="humble"> Humble <span class="dot" id="dot-humble"></span></label>
+        <label><input type="checkbox" id="ubisoft"> Ubisoft <span class="dot" id="dot-ubisoft"></span></label>
+        <label><input type="checkbox" id="microsoft"> Microsoft/Xbox <span class="dot" id="dot-microsoft"></span></label>
+        <label><input type="checkbox" id="alienware"> Alienware <span class="dot" id="dot-alienware"></span></label>
+        <label><input type="checkbox" id="giveaways"> Más giveaways <span class="dot" id="dot-giveaways"></span></label>
+        <label><input type="checkbox" id="discord"> Discord Nitro <span class="dot" id="dot-discord"></span></label>
+        <label><input type="checkbox" id="apps"> Apps y códigos <span class="dot" id="dot-apps"></span></label>
+        <label><input type="checkbox" id="ggdeals"> GG.deals <span class="dot" id="dot-ggdeals"></span></label>
+        <label><input type="checkbox" id="fgf"> FreeGameFindings <span class="dot" id="dot-fgf"></span></label>
+      </section>
+      <p class="hint">Al instalar solo Epic y Steam tienen acceso; al activar otra fuente, Chrome pide su permiso en ese momento.</p>
     </div>
-    <label class="legacyMail">Correo para canjes de Legacy Games (opcional)
-      <input id="legacyEmail" type="email" placeholder="tu@correo.com">
-    </label>
-    <p class="hint">Solo se guarda en tu navegador y solo se envía a Legacy Games al canjear un código ahí. Los códigos que no se puedan canjear solos quedan aquí con Copiar y Canjear.</p>
-  </section>
+  </details>
 
-  <section id="securityBox">
-    <h2>🛡️ Seguridad</h2>
-    <p class="hint"><b>Nunca</b> pide, lee ni guarda contraseñas: el login es siempre en la página oficial de cada tienda. De tus cookies solo se comprueba que existen (punto verde); su valor no se guarda, no se muestra y no se envía fuera (el sessionid de Steam solo va a Steam como token del reclamo oficial).</p>
-    <p class="hint">El token de Epic se guarda <b>cifrado (AES-GCM)</b> con una clave generada en este dispositivo que no se puede exportar; solo se envía a dominios de Epic. «Desconectar Epic» lo borra todo.</p>
-    <p class="hint">Red cerrada: solo contacta los dominios del manifest, sin código remoto. Los enlaces de feeds se validan: si apuntan a un dominio raro que imita una tienda, se marcan ⚠️ y no se abren solos. Nunca inicies sesión en enlaces que te lleguen por mensaje: entra tú a la tienda oficial.</p>
-    <p class="hint">Qué guarda en tu navegador: ajustes, juegos reclamados/descartados, códigos que pegues, token Epic cifrado y este registro. Qué nunca guarda: contraseñas ni cookies en claro. <b>Activa la verificación en dos pasos (2FA)</b> en Epic, Steam, Discord y tu correo: es la capa que más protege tus cuentas.</p>
-    <h3>Permisos por fuente (revocables)</h3>
-    <div id="permList"></div>
-    <h3>Dominios contactados (registro local)</h3>
-    <ul id="activityLog"></ul>
-    <button id="clearActivity" class="secondary">Borrar registro</button>
-  </section>
+  <details class="fold" open>
+    <summary>🔑 Sesiones <span class="sumHint">🟢 iniciada · 🔴 falta · ⚪ sin cuenta/permiso</span></summary>
+    <div class="foldBody">
+      <div id="sessionNotices"></div>
+      <p class="hint">El login es siempre en la página oficial de cada tienda; la extensión nunca pide tu contraseña.</p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>🎮 Reclamo y horario</summary>
+    <div class="foldBody">
+      <section id="opts" class="grid2">
+        <label><input type="checkbox" id="autoClaim"> Auto-reclamar</label>
+        <label><input type="checkbox" id="listOnly"> Solo listar juegos</label>
+        <label><input type="checkbox" id="autoClick"> Clic automático</label>
+        <label><input type="checkbox" id="closeTabAfterClaim"> Cerrar pestaña tras reclamar</label>
+        <label class="wide"><input type="checkbox" id="allowUnverifiedClaim"> Reclamar aunque no se pueda verificar biblioteca</label>
+      </section>
+      <p class="hint">«Solo listar» muestra sin reclamar. Sin verificar biblioteca no se abre ninguna pestaña de esa tienda (respaldo apagado por defecto). Si aparece captcha, se detiene y te deja la pestaña para un clic.</p>
+      <div class="grid2 selects">
+        <label>Revisar
+          <select id="interval">
+            <option value="0">solo al abrir el navegador</option>
+            <option value="1">cada hora</option>
+            <option value="6">cada 6 horas</option>
+            <option value="12">cada 12 horas</option>
+            <option value="24">una vez al día</option>
+          </select>
+        </label>
+        <label>a las
+          <select id="reviewTime"></select>
+        </label>
+        <label class="wide">Steam: mín. reseñas positivas
+          <select id="steamMinRating">
+            <option value="0">sin filtro</option>
+            <option value="50">50%</option>
+            <option value="70">70%</option>
+            <option value="80">80%</option>
+            <option value="90">90%</option>
+          </select>
+        </label>
+      </div>
+      <button id="epicConnect" class="secondary">🔗 Conectar Epic (verificar biblioteca)</button>
+      <button id="epicDisconnect" class="secondary" hidden>Desconectar Epic</button>
+      <p id="epicAuthStatus" class="hint"></p>
+      <div id="libraryStatus"></div>
+      <button id="wheel" class="secondary">🎡 Girar Rueda de la Fortuna (IndieGala)</button>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>🔑 Códigos guardados</summary>
+    <div class="foldBody">
+      <section id="codesBox">
+        <ul id="codes"></ul>
+        <div id="addCode">
+          <input id="codeTitle" placeholder="Juego">
+          <input id="codeValue" placeholder="Pega el código">
+          <select id="codeStore">
+            <option value="epic">Epic</option>
+            <option value="steam">Steam</option>
+            <option value="gog">GOG</option>
+            <option value="microsoft">Microsoft</option>
+            <option value="legacy">Legacy</option>
+            <option value="amazon">Amazon Games</option>
+            <option value="discord">Discord</option>
+            <option value="ubisoft">Ubisoft</option>
+          </select>
+          <button id="saveCode">Guardar</button>
+        </div>
+        <label class="legacyMail">Correo para canjes de Legacy Games (opcional)
+          <input id="legacyEmail" type="email" placeholder="tu@correo.com">
+        </label>
+        <p class="hint">Solo se guarda en tu navegador y solo se envía a Legacy Games al canjear ahí.</p>
+      </section>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>🛡️ Seguridad y permisos</summary>
+    <div class="foldBody">
+      <section id="securityBox">
+        <p class="hint"><b>Nunca</b> pide ni guarda contraseñas. De tus cookies solo se comprueba que existen; el token de Epic se guarda <b>cifrado (AES-GCM)</b> y solo va a dominios de Epic. Red cerrada, sin código remoto; enlaces de feeds validados contra phishing. <b>Activa 2FA</b> en Epic, Steam, Discord y tu correo.</p>
+        <h3>Permisos por fuente (revocables)</h3>
+        <div id="permList" class="grid2"></div>
+        <h3>Dominios contactados (registro local)</h3>
+        <ul id="activityLog"></ul>
+        <button id="clearActivity" class="secondary">Borrar registro</button>
+      </section>
+    </div>
+  </details>
 </div>
 
 <div id="view-games" hidden>
@@ -146,15 +166,15 @@
     <button data-tab="ggdeals">GG.deals</button>
     <button data-tab="fgf">FreeGameFindings</button>
   </nav>
-  <button id="searchNowGames">🔎 Buscar ahora</button>
+  <div class="gamesBar">
+    <button id="searchNowGames">🔎 Buscar ahora</button>
+    <label class="showOwned"><input type="checkbox" id="showOwned"> Ya reclamados</label>
+  </div>
   <p id="searchStatus" class="hint"></p>
-  <label class="showOwned"><input type="checkbox" id="showOwned"> Mostrar ya reclamados</label>
-  <p class="hint">Los que ya están en tu biblioteca se descartan solos: no se reclaman otra vez ni cuentan como nuevos. Si reclamaste uno a mano, pulsa «Ya lo tengo» en su tarjeta para descartarlo para siempre.</p>
   <ul id="games"></ul>
 </div>
 
-<footer>JJSoftware · Sin contraseñas: usa tu sesión del navegador.<br>
-Reclamo automático donde la tienda lo permite; donde exige compra, nivel, tarjeta o captcha, se abre su página oficial. Datos de giveaways: GamerPower.</footer>
+<footer>JJSoftware · Sin contraseñas: usa tu sesión del navegador. Datos de giveaways: GamerPower.</footer>
 <script src="popup.js"></script>
 </body>
 </html>

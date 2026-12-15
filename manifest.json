@@ -90,7 +90,7 @@
     "tabs",
     "scripting"
   ],
-  "version": "1.4.4",
+  "version": "1.4.5",
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'; base-uri 'self'"
   }

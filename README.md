@@ -4,7 +4,7 @@ Extensión de Chrome (Manifest V3) que detecta **juegos gratis por tiempo limita
 
 **Nunca pide ni guarda contraseñas.** Hecha por **JJSoftware**. Implementación original.
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.4.4-purple) ![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.4.5-purple) ![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue) ![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)
 
 ## Fuentes
 
@@ -33,7 +33,7 @@ Datos de giveaways de [GamerPower](https://www.gamerpower.com/) (API pública gr
 
 ## Instalación (modo desarrollador)
 
-1. Descarga `JJ-Juegos-Gratis-v1.4.4.zip` desde [Releases](../../releases) (o el zip en la carpeta `releases/` de este repo) y descomprímelo en una carpeta que no vayas a borrar.
+1. Descarga `JJ-Juegos-Gratis-v1.4.5.zip` desde [Releases](../../releases) (o el zip en la carpeta `releases/` de este repo) y descomprímelo en una carpeta que no vayas a borrar.
 2. Abre Chrome y entra a `chrome://extensions`.
 3. Activa **Modo de desarrollador** (arriba a la derecha).
 4. Pulsa **Cargar sin empaquetar** y selecciona la carpeta descomprimida.
@@ -82,3 +82,8 @@ Proyecto independiente de **JJSoftware**, **sin afiliación** con Epic Games, Va
 ## Licencia
 
 [MIT](LICENSE) © 2026 JJSoftware.
+
+
+## Novedades v1.4.5
+
+- Popup reordenado y compacto: sesiones en rejilla de 2 columnas, Ajustes en secciones plegables y filtros deslizable. 15 fuentes.

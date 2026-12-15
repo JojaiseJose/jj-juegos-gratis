@@ -431,15 +431,15 @@ async function renderSecurity(s) {
     let has = false;
     try { has = await chrome.permissions.contains({ origins: PERMISSIONS[k] }); } catch (_) {}
     const row = document.createElement('p');
-    row.className = 'hint sessionRow';
+    row.className = 'permCell';
     const span = document.createElement('span');
-    span.textContent = (has ? '🔓 ' : '🔒 ') + STORE_LABEL[k] + ': ' +
-      (has ? 'permiso concedido' : 'sin permiso');
+    span.className = 'nm'; span.title = STORE_LABEL[k] + ': ' + (has ? 'permiso concedido' : 'sin permiso');
+    span.textContent = (has ? '🔓 ' : '🔒 ') + SHORT_LABEL[k];
     row.appendChild(span);
     if (has) {
       const b = document.createElement('button');
       b.className = 'loginBtn';
-      b.textContent = 'Quitar permiso';
+      b.textContent = 'Quitar'; b.title = 'Quitar permiso de ' + STORE_LABEL[k];
       b.onclick = async () => {
         try {
           const removed = await chrome.permissions.remove({ origins: PERMISSIONS[k] });
@@ -462,7 +462,7 @@ async function renderSecurity(s) {
   if (!log.length) {
     ul.innerHTML = '<li class="empty">Aún sin actividad registrada.</li>';
   } else {
-    for (const e of log.slice(0, 20)) {
+    for (const e of log.slice(0, 8)) {
       const li = document.createElement('li');
       li.className = 'hint';
       li.textContent = e.host + ' · ' +
@@ -521,6 +521,7 @@ async function openLogin(storeKey, url, label) {
   $('status').textContent = 'Inicia sesión en ' + label +
     ' en la página oficial que se abrió (la extensión nunca pide tu contraseña) y vuelve a este popup: el punto se pondrá verde solo.';
 }
+const SHORT_LABEL = { epic: 'Epic', steam: 'Steam', gog: 'GOG', indiegala: 'IndieGala', prime: 'Prime', fanatical: 'Fanatical', humble: 'Humble', ubisoft: 'Ubisoft', microsoft: 'Microsoft', alienware: 'Alienware', giveaways: 'Giveaways', discord: 'Discord', apps: 'Apps', ggdeals: 'GG.deals', fgf: 'FreeGameFindings' };
 async function refreshSessions() {
   try {
     const s = await chrome.runtime.sendMessage({ type: 'sessions' });
@@ -539,55 +540,82 @@ async function refreshSessions() {
           nopermission: '⚪ Sin permiso', noaccount: '⚪ Sin cuenta',
           unknown: '⚪ Sesión no detectable' }[state] || state;
       }
-      if (!settings[k]) continue;
-      const row = document.createElement('p');
-      row.className = 'notice sessionRow';
-      const text = document.createElement('span');
-      const label = STORE_LABEL[k];
-      if (state === 'in') {
-        text.textContent = '🟢 ' + label + ': sesión iniciada';
-        row.appendChild(text);
-      } else if (state === 'noaccount') {
-        text.textContent = '⚪ ' + label + ': sin cuenta (no requiere sesión)';
-        row.appendChild(text);
-        if (k === 'apps') {
-          for (const [appLabel, appUrl] of APP_LOGINS) {
-            const b = document.createElement('button');
-            b.className = 'loginBtn'; b.textContent = 'Iniciar sesión en ' + appLabel;
-            b.onclick = () => openLogin('apps', appUrl, appLabel);
-            row.appendChild(b);
-          }
-        }
-      } else {
-        text.textContent = (state === 'out' ? '🔴 ' : '⚪ ') + label + ': ' +
-          (state === 'out' ? 'sin sesión en este navegador'
-            : state === 'nopermission' ? 'sin permiso (actívala/concede el permiso para detectar tu sesión)'
-            : 'sesión no detectable desde la extensión (Discord guarda su token localmente)');
-        row.appendChild(text);
+    }
+    const active = STORE_KEYS.filter(k => settings[k]);
+    const chip = (label, dotCls) => {
+      const c = document.createElement('span'); c.className = 'chip';
+      const d = document.createElement('span'); d.className = 'dot ' + dotCls;
+      c.append(d, document.createTextNode(label));
+      return c;
+    };
+    // Con sesión: una sola línea de chips verdes.
+    const inList = active.filter(k => stateOf(k) === 'in');
+    if (s.epicOAuth && settings.epic) inList.push('epicOAuth');
+    if (inList.length) {
+      const line = document.createElement('div'); line.className = 'sessionLine';
+      const t = document.createElement('span'); t.textContent = 'Con sesión:';
+      line.appendChild(t);
+      for (const k of inList) line.appendChild(chip(k === 'epicOAuth' ? 'Epic biblioteca' : SHORT_LABEL[k], 'on'));
+      notices.appendChild(line);
+    }
+    // Sin cuenta: una línea neutra.
+    const noAcc = active.filter(k => stateOf(k) === 'noaccount' && k !== 'apps');
+    if (noAcc.length) {
+      const line = document.createElement('div'); line.className = 'sessionLine';
+      const t = document.createElement('span'); t.textContent = 'Sin cuenta:';
+      line.appendChild(t);
+      for (const k of noAcc) line.appendChild(chip(SHORT_LABEL[k], 'neutral'));
+      notices.appendChild(line);
+    }
+    // Sin sesión / sin permiso: rejilla compacta 2 columnas con «Entrar».
+    const need = active.filter(k => ['out', 'nopermission', 'unknown'].includes(stateOf(k)));
+    const cells = [];
+    for (const k of need) {
+      const state = stateOf(k);
+      cells.push({ key: k, label: SHORT_LABEL[k],
+        dot: state === 'out' ? 'off' : 'neutral',
+        title: STORE_LABEL[k] + ': ' + (state === 'out' ? 'sin sesión en este navegador'
+          : state === 'nopermission' ? 'sin permiso para detectar tu sesión'
+          : 'sesión no detectable desde la extensión'),
+        btn: state === 'nopermission' ? 'Permiso + Entrar' : 'Entrar',
+        onclick: () => openLogin(k, LOGIN_URL[k], STORE_LABEL[k]) });
+    }
+    if (settings.epic && !s.epicOAuth) {
+      cells.push({ key: 'epicOAuth', label: 'Epic biblioteca', dot: 'off',
+        title: 'Epic biblioteca (OAuth): sin conectar; no se abrirá ningún checkout de Epic',
+        btn: 'Conectar', onclick: () => $('epicConnect').click() });
+    }
+    if (cells.length) {
+      const grid = document.createElement('div'); grid.className = 'sessionGrid';
+      for (const c of cells) {
+        const cell = document.createElement('div'); cell.className = 'sessionCell'; cell.title = c.title;
+        const d = document.createElement('span'); d.className = 'dot ' + c.dot;
+        const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = c.label;
+        const b = document.createElement('button'); b.className = 'loginBtn'; b.textContent = c.btn;
+        b.onclick = c.onclick;
+        cell.append(d, nm, b);
+        grid.appendChild(cell);
+      }
+      notices.appendChild(grid);
+    }
+    // Apps: logins oficiales como chips pequeños.
+    if (settings.apps) {
+      const wrap = document.createElement('div'); wrap.className = 'appLogins';
+      const t = document.createElement('span'); t.className = 'hint'; t.textContent = 'Apps:';
+      wrap.appendChild(t);
+      for (const [appLabel, appUrl] of APP_LOGINS) {
         const b = document.createElement('button');
-        b.className = 'loginBtn';
-        b.textContent = state === 'nopermission' ? 'Conceder permiso e iniciar sesión' : 'Iniciar sesión';
-        b.onclick = () => openLogin(k, LOGIN_URL[k], label);
-        row.appendChild(b);
+        b.className = 'loginBtn'; b.textContent = appLabel;
+        b.title = 'Iniciar sesión en ' + appLabel;
+        b.onclick = () => openLogin('apps', appUrl, appLabel);
+        wrap.appendChild(b);
       }
-      notices.appendChild(row);
-      // Epic además: OAuth de biblioteca (sin conectar no se abre checkout).
-      if (k === 'epic') {
-        const row2 = document.createElement('p');
-        row2.className = 'notice sessionRow';
-        const t2 = document.createElement('span');
-        t2.textContent = s.epicOAuth
-          ? '🟢 Epic biblioteca (OAuth): conectado'
-          : '🔴 Epic biblioteca (OAuth): sin conectar (no se abrirá ningún checkout de Epic)';
-        row2.appendChild(t2);
-        if (!s.epicOAuth) {
-          const b2 = document.createElement('button');
-          b2.className = 'loginBtn'; b2.textContent = 'Conectar Epic';
-          b2.onclick = () => $('epicConnect').click();
-          row2.appendChild(b2);
-        }
-        notices.appendChild(row2);
-      }
+      notices.appendChild(wrap);
+    }
+    if (!active.length) {
+      const p = document.createElement('p'); p.className = 'hint';
+      p.textContent = 'Sin fuentes activadas: actívalas en «Fuentes».';
+      notices.appendChild(p);
     }
     $('primeWarn').hidden = !(settings.prime && stateOf('prime') === 'in' && s.primeHasPrime === false);
   } catch (_) { /* service worker despertando */ }
